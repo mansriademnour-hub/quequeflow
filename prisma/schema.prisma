@@ -1,0 +1,97 @@
+// QueueFlow data model — see plans/00_MASTER_PLAN.md §5
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model Service {
+  id             Int       @id @default(autoincrement())
+  code           String    @unique // E P I S R L (ticket prefix)
+  name           String // FR canonical
+  nameEn         String? // localized name — falls back to `name` (FR)
+  nameAr         String?
+  description    String? // FR canonical
+  descriptionEn  String? // localized description — falls back to `description` (FR)
+  descriptionAr  String?
+  icon           String? // Material Symbols name
+  estDurationMin Int       @default(10)
+  active         Boolean   @default(true)
+  tickets        Ticket[]
+  counters       Counter[]
+}
+
+model Counter {
+  id        Int       @id @default(autoincrement())
+  label     String    @unique // "01".."12"
+  status    String    @default("closed") // closed | open | busy | pause
+  pausedAt  DateTime? // when the counter entered "pause" (for "en pause depuis X min")
+  serviceId Int?
+  service   Service?  @relation(fields: [serviceId], references: [id])
+  agentId   Int?
+  agent     User?     @relation("CounterAgent", fields: [agentId], references: [id])
+  tickets   Ticket[]
+}
+
+model User {
+  id           Int            @id @default(autoincrement())
+  name         String
+  username     String         @unique
+  passwordHash String
+  role         String // admin | supervisor | agent
+  avatarUrl    String?
+  counters     Counter[]      @relation("CounterAgent")
+  sessions     AgentSession[]
+  tickets      Ticket[]
+}
+
+model Ticket {
+  id          Int       @id @default(autoincrement())
+  number      String // "P042"
+  serviceId   Int
+  service     Service   @relation(fields: [serviceId], references: [id])
+  priority    Boolean   @default(false)
+  status      String    @default("waiting") // waiting|called|in_progress|completed|absent|abandoned
+  counterId   Int?
+  counter     Counter?  @relation(fields: [counterId], references: [id])
+  agentId     Int?
+  agent       User?     @relation(fields: [agentId], references: [id])
+  createdAt   DateTime  @default(now())
+  calledAt    DateTime?
+  startedAt   DateTime?
+  completedAt DateTime?
+  rating      Rating?
+
+  @@index([status])
+  @@index([serviceId])
+}
+
+model Rating {
+  id        Int      @id @default(autoincrement())
+  ticketId  Int      @unique
+  ticket    Ticket   @relation(fields: [ticketId], references: [id])
+  score     Int // 1..5 — citizen satisfaction captured at close
+  createdAt DateTime @default(now())
+}
+
+model AgentSession {
+  id        Int       @id @default(autoincrement())
+  userId    Int
+  user      User      @relation(fields: [userId], references: [id])
+  counterId Int?
+  startedAt DateTime  @default(now())
+  endedAt   DateTime?
+  status    String    @default("en_service") // en_service | en_pause | deconnecte
+}
+
+model Announcement {
+  id        Int      @id @default(autoincrement())
+  message   String // FR canonical
+  messageEn String? // localized message — falls back to `message` (FR)
+  messageAr String?
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+}

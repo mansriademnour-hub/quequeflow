@@ -1,0 +1,40 @@
+{
+  "name": "queueflow",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "nuxt dev --port 4500",
+    "build": "nuxt build",
+    "generate": "nuxt generate",
+    "preview": "nuxt preview",
+    "prepare": "nuxt prepare",
+    "i18n:check": "node scripts/i18n-check.mjs",
+    "db:generate": "prisma generate",
+    "db:migrate": "prisma migrate dev",
+    "db:seed": "prisma db seed",
+    "db:reset": "prisma migrate reset --force"
+  },
+  "prisma": {
+    "seed": "tsx prisma/seed.ts"
+  },
+  "dependencies": {
+    "@nuxtjs/i18n": "^9.5.6",
+    "@prisma/client": "^6.1.0",
+    "bcryptjs": "^3.0.3",
+    "chart.js": "^4.5.1",
+    "jspdf": "^4.2.1",
+    "papaparse": "^5.5.3",
+    "pinia": "^2.2.6",
+    "socket.io": "^4.8.1",
+    "socket.io-client": "^4.8.1",
+    "vue-chartjs": "^5.3.3"
+  },
+  "devDependencies": {
+    "@nuxtjs/tailwindcss": "^6.12.2",
+    "@pinia/nuxt": "^0.5.5",
+    "nuxt": "^3.14.0",
+    "prisma": "^6.1.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.6.3"
+  }
+}

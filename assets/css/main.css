@@ -1,0 +1,27 @@
+/* Tailwind itself is injected by @nuxtjs/tailwindcss (its default entry).
+   This file only carries base/font rules layered on top. */
+:root {
+  color-scheme: light;
+}
+
+html,
+body {
+  font-family: 'Public Sans', ui-sans-serif, system-ui, sans-serif;
+  background-color: #f9f9ff; /* surface */
+  color: #111c2c; /* on-surface */
+}
+
+/* Material Symbols (icon font used by the Stitch mockups) */
+.material-symbols-outlined {
+  font-family: 'Material Symbols Outlined';
+  font-weight: normal;
+  font-style: normal;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
